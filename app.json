@@ -39,7 +39,8 @@
         {
           "locationWhenInUsePermission": "ET Spark uses your location to set the delivery address for your order."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "scheme": "etspark-customer",
     "extra": {
