@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '../config';
 import { useLang } from '../context/LanguageContext';
 import { formatETB } from '../utils/format';
 
 // Bottom sheet for choosing options and quantity before adding an item to the basket.
 export default function ItemSheet({ item, onClose, onAdd }) {
+  const insets = useSafeAreaInsets();
   const { t } = useLang();
   const [choices, setChoices] = useState({});
   const [quantity, setQuantity] = useState(1);
@@ -36,7 +38,7 @@ export default function ItemSheet({ item, onClose, onAdd }) {
   return (
     <Modal visible animationType="slide" transparent onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} />
-      <View style={styles.sheet}>
+      <View style={[styles.sheet, { paddingBottom: 20 + insets.bottom }]}>
         <ScrollView keyboardShouldPersistTaps="handled">
           <Text style={styles.name}>{item.name}</Text>
           {item.description ? <Text style={styles.description}>{item.description}</Text> : null}

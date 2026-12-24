@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { marketApi } from '../api/marketplace';
 import { errorMessage } from '../api/client';
 import { useLang } from '../context/LanguageContext';
@@ -10,6 +11,7 @@ import { formatETB, formatTime } from '../utils/format';
 const FINAL_STATUSES = ['DELIVERED', 'DECLINED', 'CANCELLED'];
 
 export default function OrderDetailScreen({ route, navigation }) {
+  const insets = useSafeAreaInsets();
   const { orderId, placed } = route.params;
   const { t } = useLang();
   const { cart, refresh, replace } = useCart();
@@ -103,7 +105,7 @@ export default function OrderDetailScreen({ route, navigation }) {
   const canReview = order.status === 'DELIVERED' && !order.customerReview;
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.container} contentContainerStyle={[styles.content, { paddingBottom: 40 + insets.bottom }]}>
       {placed ? <Text style={styles.placed}>{t('orderPlaced')}</Text> : null}
 
       <View style={styles.card}>

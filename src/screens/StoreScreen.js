@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { marketApi } from '../api/marketplace';
 import { errorMessage } from '../api/client';
 import { lineKey, useCart } from '../context/CartContext';
@@ -10,6 +11,7 @@ import { matchesQuery } from '../utils/format';
 import { formatETB } from '../utils/format';
 
 export default function StoreScreen({ route, navigation }) {
+  const insets = useSafeAreaInsets();
   const { storeId, storeName } = route.params;
   const { cart, refresh, replace } = useCart();
   const { t } = useLang();
@@ -92,7 +94,7 @@ export default function StoreScreen({ route, navigation }) {
       <SectionList keyboardShouldPersistTaps="handled"
         sections={sections}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={[styles.list, { paddingBottom: 100 + insets.bottom }]}
         renderSectionHeader={({ section }) => <Text style={styles.section}>{section.title}</Text>}
         ListEmptyComponent={<Text style={styles.empty}>{query.trim() ? t('noMatches', { query }) : t('nothingAvailable')}</Text>}
         renderItem={({ item }) => (
@@ -108,7 +110,7 @@ export default function StoreScreen({ route, navigation }) {
       />
 
       {basketCount > 0 && (
-        <Pressable style={styles.basketBar} onPress={() => navigation.navigate('Cart')}>
+        <Pressable style={[styles.basketBar, { bottom: 16 + insets.bottom }]} onPress={() => navigation.navigate('Cart')}>
           <Text style={styles.basketText}>{t('viewBasket')} · {t('itemCount', { count: basketCount })}</Text>
           <Text style={styles.basketText}>{formatETB(cart.subtotal)}</Text>
         </Pressable>

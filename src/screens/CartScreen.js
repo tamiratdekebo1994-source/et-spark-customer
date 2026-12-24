@@ -1,5 +1,6 @@
 import React from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { errorMessage } from '../api/client';
 import { useCart } from '../context/CartContext';
 import { useLang } from '../context/LanguageContext';
@@ -7,6 +8,7 @@ import { COLORS } from '../config';
 import { formatETB } from '../utils/format';
 
 export default function CartScreen({ navigation, route }) {
+  const insets = useSafeAreaInsets();
   const { cart, replace } = useCart();
   const { t } = useLang();
   const lines = cart.lines || [];
@@ -64,7 +66,7 @@ export default function CartScreen({ navigation, route }) {
         <Text style={styles.note}>{t('deliveryAtCheckout')}</Text>
       </ScrollView>
 
-      <View style={styles.footer}>
+      <View style={[styles.footer, { paddingBottom: 16 + insets.bottom }]}>
         <View style={styles.totalRow}>
           <Text style={styles.totalLabel}>{t('subtotal')}</Text>
           <Text style={styles.totalValue}>{formatETB(cart.subtotal)}</Text>

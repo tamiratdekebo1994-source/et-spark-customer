@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { marketApi } from '../api/marketplace';
 import { errorMessage } from '../api/client';
@@ -12,6 +13,7 @@ import { formatETB } from '../utils/format';
 const METHOD_KEYS = { CASH: 'cashOnDelivery', TELEBIRR: 'telebirr', CBE_BIRR: 'cbeBirr', CHAPA: 'chapa', CARD: 'card' };
 
 export default function CheckoutScreen({ navigation }) {
+  const insets = useSafeAreaInsets();
   const { cart, refresh } = useCart();
   const { t } = useLang();
   const [address, setAddress] = useState('');
@@ -74,7 +76,7 @@ export default function CheckoutScreen({ navigation }) {
   const itemCount = cart.lines.reduce((n, l) => n + l.quantity, 0);
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.container} contentContainerStyle={[styles.content, { paddingBottom: 40 + insets.bottom }]}>
       <Text style={styles.section}>{t('deliveryAddress')}</Text>
       <TextInput style={styles.input} value={address} onChangeText={setAddress} placeholder={t('addressPlaceholder')} multiline />
       <TextInput style={styles.input} value={notes} onChangeText={setNotes} placeholder={t('notesPlaceholder')} />
