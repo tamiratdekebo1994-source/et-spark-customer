@@ -3,6 +3,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { NavigationBar } from 'expo-navigation-bar';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useLang } from '../context/LanguageContext';
@@ -50,6 +51,18 @@ function MainTabs() {
 
 export default function RootNavigator() {
   const { isSignedIn, isLoading } = useAuth();
+  // Android's system buttons sit directly on our screens: light icons on the
+  // dark green loading and sign-in screens, dark icons everywhere else.
+  const onDarkScreen = isLoading || !isSignedIn;
+  return (
+    <>
+      <NavigationBar style={onDarkScreen ? 'light' : 'dark'} />
+      <RootScreens isSignedIn={isSignedIn} isLoading={isLoading} />
+    </>
+  );
+}
+
+function RootScreens({ isSignedIn, isLoading }) {
   const { t } = useLang();
 
   if (isLoading) {
